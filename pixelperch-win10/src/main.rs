@@ -80,14 +80,14 @@ const IDC_ARROW: *const u16 = 32512usize as *const u16;
 const IDI_APPLICATION: *const u16 = 32512usize as *const u16;
 
 #[repr(C)]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 struct Point {
     x: i32,
     y: i32,
 }
 
 #[repr(C)]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 struct Rect {
     left: i32,
     top: i32,
@@ -689,7 +689,8 @@ fn add_tray_icon(hwnd: Hwnd, hinst: Hinstance) {
     nid.u_id = 1;
     nid.u_flags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
     nid.u_callback_message = WM_TRAY;
-    nid.h_icon = unsafe { LoadIconW(hinst, IDI_APPLICATION) };
+    let app_icon = unsafe { LoadIconW(hinst, 1usize as *const u16) };
+    nid.h_icon = if app_icon.is_null() { unsafe { LoadIconW(std::ptr::null_mut(), IDI_APPLICATION) } } else { app_icon };
     let tip = wide("PixelPerch (Windows 10 & 11)");
     let len = tip.len().min(nid.sz_tip.len());
     nid.sz_tip[..len].copy_from_slice(&tip[..len]);
@@ -747,7 +748,10 @@ fn main() {
             cb_cls_extra: 0,
             cb_wnd_extra: 0,
             h_instance: hinst,
-            h_icon: LoadIconW(hinst, IDI_APPLICATION),
+            h_icon: {
+                let ic = LoadIconW(hinst, 1usize as *const u16);
+                if ic.is_null() { LoadIconW(std::ptr::null_mut(), IDI_APPLICATION) } else { ic }
+            },
             h_cursor: LoadCursorW(std::ptr::null_mut(), IDC_ARROW),
             hbr_background: std::ptr::null_mut(),
             lpsz_menu_name: std::ptr::null(),

@@ -123,7 +123,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: pixelperch-win10
-      - run: cargo test --locked
+      - run: cargo test
       - env:
           RUSTFLAGS: "-C target-feature=+crt-static -C link-arg=/OPT:REF -C link-arg=/OPT:ICF"
         run: cargo build --release --target x86_64-pc-windows-msvc

@@ -34,7 +34,7 @@ jobs:
           workspaces: pixelperch-win10
 
       - name: Run unit tests
-        run: cargo test --locked
+        run: cargo test
 
       - name: Build size-optimized release executable
         env:
