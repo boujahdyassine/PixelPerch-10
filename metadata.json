@@ -1,0 +1,6 @@
+{
+  "name": "PixelPerch Win10+11 Studio",
+  "description": "Windows 10 & 11 compatibility architecture, lightweight Rust source, and GitHub Actions .exe build pipeline for PixelPerch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
